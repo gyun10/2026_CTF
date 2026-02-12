@@ -1,22 +1,18 @@
-<nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
+<nav class="navbar navbar-expand-md navbar-dark fixed-top" 
+     style="background-color: rgba(11, 12, 16, 0.95); 
+            border-bottom: 3px solid #66fcf1; 
+            box-shadow: 0 2px 10px rgba(102, 252, 241, 0.7);">
   <div class="container">
     <a href="{{ url_for('views.static_html', route='/') }}" class="navbar-brand">
-      {% if Configs.ctf_logo %}
-        <img
-            class="img-responsive ctf_logo"
-            src="{{ url_for('views.files', path=Configs.ctf_logo) }}"
-            alt="{{ Configs.ctf_name }}"
-            height="25"
-        >
-      {% else %}
-        {{ Configs.ctf_name }}
-      {% endif %}
+      
+      <img src="{{ url_for('views.themes', path='img/casper_logo2.png') }}" 
+           alt="CASPER CTF" 
+           class="img-fluid"
+           style="max-height: 50px; width: auto;">
+           
     </a>
-
-    <button
-        class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#base-navbars"
-        aria-controls="base-navbars" aria-expanded="false" aria-label="Toggle navigation"
-    >
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#base-layer-navbar" aria-controls="base-layer-navbar" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 

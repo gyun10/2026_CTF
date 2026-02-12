@@ -1,11 +1,27 @@
 {% extends "base.html" %}
 
 {% block content %}
+  {# 메인 페이지(route가 index인 경우)일 때만 상단에 로고 배너를 출력합니다 #}
+  {% if page and page.route == 'index' %}
+  <div class="jumbotron">
+    <div class="container text-center py-5">
+      <div class="main-banner-logo mb-4">
+        <img src="{{ url_for('views.themes', path='img/casper_logo1.png') }}" 
+             alt="CASPER CTF Main Logo" 
+             style="max-width: 400px; width: 100%; height: auto;">
+      </div>
+      
+      <h1 class="display-4 fw-bold">{{ config.ctf_name }}</h1>
+      <p class="lead mt-3">Ready to Challenge? Let's Hack!</p>
+      
+      <div class="mt-5">
+        <a href="/challenges" class="btn btn-primary btn-lg px-5">START CHALLENGE</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
   <div class="container">
     {{ content | safe }}
   </div>
-{% endblock %}
-
-{% block scripts %}
-  {{ Assets.js("assets/js/page.js") }}
 {% endblock %}
